@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TOYOSANT | Repuestos Originales Toyota y Chevrolet — Aliado Cashea</title>
+  <meta name="description" content="Boutique automotriz en Tinaquillo, Cojedes. Repuestos originales Toyota, Chevrolet, Denso, ACDelco y Mobil 1. Compra de contado o en cuotas sin interés con Cashea.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Navbar Sticky con Glassmorphism Oscuro -->
+  <header class="navbar" id="top">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="TOYOSANT Inicio">
+        <img src="assets/logo-toyosant.png" alt="Logo TOYOSANT" class="brand-logo-img">
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+        <a href="#garaje" class="nav-cotizar">Cotizar</a>
+        <a href="#catalogo">Catálogo</a>
+        <a href="#diagnostico">Diagnóstico</a>
+        <a href="#cashea-simulador">Simulador Cashea</a>
+        <a href="#ubicacion">Ubicación</a>
+      </nav>
+
+      <div class="nav-actions">
+        <span class="cashea-badge" title="Compras desde $25 en cuotas sin interés">
+          <img src="assets/66a7b4ede1d19df915d6514f_stickers_KLT.webp" alt="Cashea" class="cashea-icon-img">
+          Aliado Cashea
+        </span>
+        <button type="button" class="btn-cart" id="openCartBtn" aria-label="Abrir mi pedido">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+          </svg>
+          <span class="cart-label">Mi Pedido</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="nav-toggle" id="navToggle" aria-label="Menú" aria-expanded="false">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M3 12h18M3 18h18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-lines" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <p class="hero-kicker">CALIDAD ORIGINAL GARANTIZADA • TINAQUILLO, COJEDES</p>
+        <h1 class="hero-title">
+          EQUIPA TU VEHÍCULO EN <span class="text-red">TOYOSANT</span> HOY Y PAGA <span class="text-neon">A TU RITMO.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Especialistas en repuestos Toyota y Chevrolet. Compra de contado o llévatelo en cuotas sin interés con Cashea.
+        </p>
+        <div class="hero-ctas">
+          <a href="#catalogo" class="btn btn-primary">Explorar Repuestos</a>
+          <a href="#cashea-simulador" class="btn btn-outline-neon">Calcular Cuotas Cashea</a>
+        </div>
+        <div class="hero-trust">
+          <span><strong>OEM</strong> Repuestos Certificados</span>
+          <span><strong>$25+</strong> Activa Cashea Sin Interés</span>
+          <span><strong>WhatsApp</strong> Cotización Directa</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Buscador Inteligente "Tu Garaje" -->
+    <section class="garage-section" id="garaje" aria-label="Buscador Tu Garaje">
+      <div class="container">
+        <div class="garage-card">
+          <div class="garage-header">
+            <div>
+              <span class="section-tag">BUSCADOR INTELIGENTE</span>
+              <h2 class="garage-title">TU GARAJE</h2>
+            </div>
+            <button type="button" class="btn-reset" id="resetFiltersBtn">Limpiar filtros</button>
+          </div>
+          <div class="garage-grid">
+            <div class="field">
+              <label for="filterBrand">Marca</label>
+              <select id="filterBrand">
+                <option value="all">Todas las marcas</option>
+                <option value="Toyota">Toyota</option>
+                <option value="Chevrolet">Chevrolet</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterModel">Modelo</label>
+              <select id="filterModel">
+                <option value="all">Todos los modelos</option>
+                <option value="Corolla">Corolla</option>
+                <option value="Land Cruiser">Land Cruiser</option>
+                <option value="Hilux">Hilux</option>
+                <option value="Aveo Speed">Aveo Speed</option>
+                <option value="Silverado">Silverado</option>
+                <option value="Optra">Optra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="filterCategory">Categoría</label>
+              <select id="filterCategory">
+                <option value="all">Todas las categorías</option>
+                <option value="Encendido">Encendido</option>
+                <option value="Frenos">Frenos</option>
+                <option value="Lubricantes">Lubricantes</option>
+                <option value="Filtros">Filtros</option>
+                <option value="Suspensión">Suspensión</option>
+              </select>
+            </div>
+            <div class="field field-search">
+              <label for="filterSearch">Buscar repuesto o código OEM</label>
+              <div class="search-wrap">
+                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
+                </svg>
+                <input type="search" id="filterSearch" placeholder="Ej. 90919-01164, Denso, pastillas...">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Banner Oferta Estrella (Producto Ancla) -->
+    <section class="star-offer-section">
+      <div class="container">
+        <div class="star-offer-card">
+          <div class="star-offer-media">
+            <img src="assets/bujias-denso.jpg" alt="Pack 4 Bujías Denso Originales Caja Roja Toyota" loading="lazy">
+          </div>
+          <div class="star-offer-info">
+            <span class="star-badge">OFERTA ESTRELLA • PRODUCTO ANCLA</span>
+            <h2>PACK 4 BUJÍAS DENSO ORIGINALES <span class="star-sub">(CAJA ROJA TOYOTA)</span></h2>
+            <p class="star-oem">Código OEM: <code>90919-01164</code> • Compatibilidad: Corolla, Hilux, Land Cruiser</p>
+            <p class="star-persuasion">
+              Aceptamos Cashea en compras desde <strong>$25</strong>. ¡Agrégales un filtro o complemento por <strong>$6</strong> y págalo en cuotas!
+            </p>
+          </div>
+          <div class="star-offer-cta">
+            <div class="star-price-wrap">
+              <span class="price-caption">Precio Contado</span>
+              <span class="star-price">$19.00</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="addStarOfferBtn">
+              Agregar Pack 4 x $19 al Pedido
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catálogo de Repuestos -->
+    <section class="section" id="catalogo">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">STOCK VERIFICADO</span>
+            <h2 class="section-title">CATÁLOGO DE REPUESTOS</h2>
+          </div>
+          <p class="results-counter" id="resultsCounter">Mostrando 8 repuestos</p>
+        </div>
+
+        <div class="catalog-grid" id="catalogGrid"></div>
+        <div class="empty-state hidden" id="emptyCatalog">
+          <p>No encontramos repuestos con esa combinación en Tu Garaje.</p>
+          <button type="button" class="btn btn-outline-neon" id="emptyResetBtn">Ver todo el catálogo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Diagnóstico Rápido por Síntoma -->
+    <section class="section section-alt" id="diagnostico">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">ASISTENCIA TÉCNICA INMEDIATA</span>
+            <h2 class="section-title">DIAGNÓSTICO RÁPIDO POR SÍNTOMA</h2>
+          </div>
+        </div>
+
+        <div class="symptom-tabs" role="tablist" aria-label="Síntomas del vehículo">
+          <button type="button" class="symptom-tab active" role="tab" aria-selected="true" data-symptom="consumo">
+            ¿Consumo excesivo de gasolina o pérdida de fuerza?
+          </button>
+          <button type="button" class="symptom-tab" role="tab" aria-selected="false" data-symptom="frenos">
+            ¿Chillido al frenar o pedal largo?
+          </button>
+          <button type="button" class="symptom-tab" role="tab" aria-selected="false" data-symptom="aceite">
+            ¿Viaje largo o cambio de aceite?
+          </button>
+        </div>
+
+        <div class="diagnosis-panel" id="diagnosisPanel"></div>
+      </div>
+    </section>
+
+    <!-- Simulador Cashea en Página -->
+    <section class="section" id="cashea-simulador">
+      <div class="container">
+        <div class="sim-card">
+          <div class="sim-header">
+            <div>
+              <div class="sim-brand-row">
+                <span class="section-tag text-neon-label">ALIADO OFICIAL</span>
+                <span class="cashea-logo-pill">
+                  <img src="assets/cashea-logo-png_seeklogo-618963.png" alt="Cashea" class="cashea-logo-img">
+                </span>
+              </div>
+              <h2 class="section-title">SIMULADOR DE CUOTAS SIN INTERÉS</h2>
+              <p class="sim-desc">Compras desde <strong>$25.00</strong> aplican para Cashea: pagas tu inicial hoy y el resto en 3 cuotas quincenales sin interés.</p>
+            </div>
+            <div class="sim-controls">
+              <div class="field">
+                <label for="simAmount">Monto del pedido ($)</label>
+                <input type="number" id="simAmount" min="25" step="0.50" value="34.00">
+              </div>
+              <div class="field">
+                <label for="simLevel">Tu Nivel Cashea</label>
+                <select id="simLevel"></select>
+              </div>
+            </div>
+          </div>
+          <div class="sim-breakdown" id="simBreakdown"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galería de Tienda Física -->
+    <section class="section section-alt" id="ubicacion">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-tag">BOUTIQUE FÍSICA</span>
+            <h2 class="section-title">VISÍTANOS EN TINAQUILLO, COJEDES</h2>
+          </div>
+          <p class="results-counter">Atención personalizada y entrega inmediata</p>
+        </div>
+        <div class="store-gallery">
+          <figure class="store-photo">
+            <img src="assets/local-1.jpg" alt="Fachada principal de TOYOSANT en Tinaquillo" loading="lazy">
+            <figcaption>Fachada Principal • Tinaquillo</figcaption>
+          </figure>
+          <figure class="store-photo">
+            <img src="assets/local-2.jpg" alt="Mostrador y exhibición interna TOYOSANT" loading="lazy">
+            <figcaption>Mostrador y Asesoría Técnica</figcaption>
+          </figure>
+          <figure class="store-photo">
+            <img src="assets/local-3.jpg" alt="Exterior de la tienda TOYOSANT y acceso vehicular" loading="lazy">
+            <figcaption>Fácil Acceso y Despacho Directo</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer Minimalista e Industrial -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand" aria-label="TOYOSANT">
+          <img src="assets/logo-toyosant.png" alt="Logo TOYOSANT" class="brand-logo-img footer-logo-img">
+        </a>
+        <p class="footer-copy">Boutique automotriz especializada en repuestos originales Toyota y Chevrolet. Aliado oficial Cashea.</p>
+      </div>
+
+      <div class="footer-info">
+        <h3>Ubicación y Horario</h3>
+        <p>Tinaquillo, Estado Cojedes, Venezuela</p>
+        <p>Lun - Sáb: 8:00 AM – 5:30 PM</p>
+      </div>
+
+      <div class="footer-links">
+        <h3>Contacto Directo</h3>
+        <a href="https://instagram.com/somostoyosant" target="_blank" rel="noopener noreferrer" class="footer-link">
+          Instagram: @somostoyosant
+        </a>
+        <a href="https://wa.me/584127456209" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+          WhatsApp: 0412-7456209
+        </a>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 TOYOSANT (@somostoyosant) — Todos los derechos reservados.</span>
+      <span class="text-neon">Aliado Oficial Cashea</span>
+    </div>
+  </footer>
+
+  <!-- Overlay + Drawer Lateral de Carrito -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Mi Pedido" aria-hidden="true">
+    <div class="drawer-header">
+      <div>
+        <span class="section-tag">RESUMEN DE COMPRA</span>
+        <h2>MI PEDIDO</h2>
+      </div>
+      <button type="button" class="btn-icon" id="closeCartBtn" aria-label="Cerrar pedido">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="drawer-body" id="drawerBody">
+      <!-- Barra de Progreso Cashea $25 -->
+      <div class="cashea-progress-box" id="casheaBox"></div>
+
+      <!-- Lista de Items -->
+      <ul class="cart-items" id="cartItems"></ul>
+      <div class="cart-empty hidden" id="cartEmpty">
+        <p>Tu pedido está vacío.</p>
+        <p class="muted">Agrega repuestos del catálogo o usa el Diagnóstico Rápido para empezar.</p>
+      </div>
+    </div>
+
+    <div class="drawer-footer" id="drawerFooter">
+      <div class="payment-toggle" id="paymentMethodBox">
+        <span class="payment-label">Método de pago</span>
+        <div class="payment-options">
+          <button type="button" class="pay-btn active" data-method="Cashea" id="payCasheaBtn">Cashea (Cuotas)</button>
+          <button type="button" class="pay-btn" data-method="Contado" id="payCashBtn">Contado</button>
+        </div>
+      </div>
+
+      <div class="totals-row">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">$0.00</strong>
+      </div>
+
+      <a href="https://wa.me/584127456209" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp disabled" id="whatsappCheckoutBtn">
+        Cotizar y Pedir por WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
