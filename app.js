@@ -211,6 +211,21 @@ function buildWhatsAppUrl(cartItems, { paymentMethod = "Contado", levelId = 1 } 
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
 }
 
+function buildQuoteWhatsAppUrl({ query = "", brand = "all", model = "all", category = "all" } = {}) {
+  const cleanQuery = query.trim();
+  const lines = [
+    "¡Hola TOYOSANT! Quiero cotizar un repuesto:",
+    ""
+  ];
+  lines.push(`Repuesto / Consulta: ${cleanQuery || "Consulta general de repuestos"}`);
+  const vehicle = [brand !== "all" ? brand : "", model !== "all" ? model : ""].filter(Boolean).join(" ");
+  if (vehicle) lines.push(`Vehículo: ${vehicle}`);
+  if (category !== "all") lines.push(`Categoría: ${category}`);
+  lines.push("");
+  lines.push("¿Me confirman disponibilidad y precio (Contado y Cashea)?");
+  return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join("\n"))}`;
+}
+
 // --- Inicialización de Interfaz en el Navegador ---
 if (typeof document !== "undefined") {
   const state = {
@@ -227,6 +242,7 @@ if (typeof document !== "undefined") {
     filterModel: document.getElementById("filterModel"),
     filterCategory: document.getElementById("filterCategory"),
     filterSearch: document.getElementById("filterSearch"),
+    quoteForm: document.getElementById("quoteForm"),
     resetFiltersBtn: document.getElementById("resetFiltersBtn"),
     emptyResetBtn: document.getElementById("emptyResetBtn"),
     catalogGrid: document.getElementById("catalogGrid"),
@@ -523,9 +539,29 @@ if (typeof document !== "undefined") {
     }
   });
 
-  // Eventos de filtros "Tu Garaje"
+  // Eventos de "Cotiza con Nosotros" (filtro en vivo + envío directo a WhatsApp)
   [els.filterBrand, els.filterModel, els.filterCategory].forEach((el) => el.addEventListener("change", renderCatalog));
   els.filterSearch.addEventListener("input", renderCatalog);
+
+  if (els.quoteForm) {
+    els.quoteForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = els.filterSearch.value.trim();
+      if (!query) {
+        showToast("Escribe el repuesto o pregunta que quieres cotizar");
+        els.filterSearch.focus();
+        return;
+      }
+      const url = buildQuoteWhatsAppUrl({
+        query,
+        brand: els.filterBrand.value,
+        model: els.filterModel.value,
+        category: els.filterCategory.value
+      });
+      window.open(url, "_blank", "noopener,noreferrer");
+      showToast("Abriendo WhatsApp con tu cotización...");
+    });
+  }
 
   function resetFilters() {
     els.filterBrand.value = "all";
@@ -628,6 +664,7 @@ if (typeof module !== "undefined" && module.exports) {
     PRODUCTS,
     calculateCasheaPlan,
     filterProducts,
-    buildWhatsAppUrl
+    buildWhatsAppUrl,
+    buildQuoteWhatsAppUrl
   };
 }

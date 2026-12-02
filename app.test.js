@@ -3,7 +3,8 @@ const {
   PRODUCTS,
   calculateCasheaPlan,
   filterProducts,
-  buildWhatsAppUrl
+  buildWhatsAppUrl,
+  buildQuoteWhatsAppUrl
 } = require("./app.js");
 
 // 1. Catálogo mínimo de 8 productos reales
@@ -44,5 +45,18 @@ assert.ok(decoded.includes("90915-YZZF2"));
 assert.ok(decoded.includes("Subtotal: $27.00"));
 assert.ok(decoded.includes("Nivel 2 (40% inicial)"));
 assert.ok(decoded.includes("Inicial hoy: $10.80"));
+
+// 5. Enlace dinámico "Cotiza con Nosotros" a WhatsApp
+const quoteUrl = buildQuoteWhatsAppUrl({
+  query: "Bomba de agua Corolla 2012",
+  brand: "Toyota",
+  model: "Corolla",
+  category: "all"
+});
+assert.ok(quoteUrl.startsWith("https://wa.me/584127456209?text="));
+const decodedQuote = decodeURIComponent(quoteUrl.split("text=")[1]);
+assert.ok(decodedQuote.includes("¡Hola TOYOSANT!"));
+assert.ok(decodedQuote.includes("Bomba de agua Corolla 2012"));
+assert.ok(decodedQuote.includes("Vehículo: Toyota Corolla"));
 
 console.log("ALL TOYOSANT SELF-CHECKS PASSED");

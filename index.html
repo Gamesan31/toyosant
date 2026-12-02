@@ -73,59 +73,71 @@
       </div>
     </section>
 
-    <!-- Buscador Inteligente "Tu Garaje" -->
-    <section class="garage-section" id="garaje" aria-label="Buscador Tu Garaje">
+    <!-- Cotiza con Nosotros (WhatsApp Directo + Filtro en Vivo) -->
+    <section class="garage-section" id="garaje" aria-label="Cotiza con Nosotros">
       <div class="container">
         <div class="garage-card">
           <div class="garage-header">
             <div>
-              <span class="section-tag">BUSCADOR INTELIGENTE</span>
-              <h2 class="garage-title">TU GARAJE</h2>
+              <span class="section-tag">ATENCIÓN INMEDIATA POR WHATSAPP</span>
+              <h2 class="garage-title">COTIZA CON NOSOTROS</h2>
+              <p class="garage-subtitle">Pregunta por cualquier repuesto Toyota o Chevrolet. Te enviamos disponibilidad, precio de contado y cuotas Cashea directo a tu WhatsApp.</p>
             </div>
-            <button type="button" class="btn-reset" id="resetFiltersBtn">Limpiar filtros</button>
+            <button type="button" class="btn-reset" id="resetFiltersBtn">Limpiar</button>
           </div>
-          <div class="garage-grid">
-            <div class="field">
-              <label for="filterBrand">Marca</label>
-              <select id="filterBrand">
-                <option value="all">Todas las marcas</option>
-                <option value="Toyota">Toyota</option>
-                <option value="Chevrolet">Chevrolet</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="filterModel">Modelo</label>
-              <select id="filterModel">
-                <option value="all">Todos los modelos</option>
-                <option value="Corolla">Corolla</option>
-                <option value="Land Cruiser">Land Cruiser</option>
-                <option value="Hilux">Hilux</option>
-                <option value="Aveo Speed">Aveo Speed</option>
-                <option value="Silverado">Silverado</option>
-                <option value="Optra">Optra</option>
-              </select>
-            </div>
-            <div class="field">
-              <label for="filterCategory">Categoría</label>
-              <select id="filterCategory">
-                <option value="all">Todas las categorías</option>
-                <option value="Encendido">Encendido</option>
-                <option value="Frenos">Frenos</option>
-                <option value="Lubricantes">Lubricantes</option>
-                <option value="Filtros">Filtros</option>
-                <option value="Suspensión">Suspensión</option>
-              </select>
-            </div>
-            <div class="field field-search">
-              <label for="filterSearch">Buscar repuesto o código OEM</label>
-              <div class="search-wrap">
-                <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                  <circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>
-                </svg>
-                <input type="search" id="filterSearch" placeholder="Ej. 90919-01164, Denso, pastillas...">
+          <form class="quote-form" id="quoteForm" novalidate>
+            <div class="garage-grid">
+              <div class="field">
+                <label for="filterBrand">Marca (opcional)</label>
+                <select id="filterBrand">
+                  <option value="all">Todas las marcas</option>
+                  <option value="Toyota">Toyota</option>
+                  <option value="Chevrolet">Chevrolet</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterModel">Modelo (opcional)</label>
+                <select id="filterModel">
+                  <option value="all">Todos los modelos</option>
+                  <option value="Corolla">Corolla</option>
+                  <option value="Land Cruiser">Land Cruiser</option>
+                  <option value="Hilux">Hilux</option>
+                  <option value="Aveo Speed">Aveo Speed</option>
+                  <option value="Silverado">Silverado</option>
+                  <option value="Optra">Optra</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="filterCategory">Categoría (opcional)</label>
+                <select id="filterCategory">
+                  <option value="all">Todas las categorías</option>
+                  <option value="Encendido">Encendido</option>
+                  <option value="Frenos">Frenos</option>
+                  <option value="Lubricantes">Lubricantes</option>
+                  <option value="Filtros">Filtros</option>
+                  <option value="Suspensión">Suspensión</option>
+                </select>
+              </div>
+              <div class="field field-search">
+                <label for="filterSearch">¿Qué repuesto necesitas o qué quieres preguntar?</label>
+                <div class="search-wrap">
+                  <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                  </svg>
+                  <input type="text" id="filterSearch" placeholder="Ej. Bomba de agua Corolla 2012, bujías Denso, pastillas Aveo..." required>
+                </div>
               </div>
             </div>
-          </div>
+            <div class="quote-actions">
+              <button type="submit" class="btn btn-whatsapp quote-submit-btn" id="sendQuoteBtn">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 2 11 13"/><path d="M22 2 15 22 11 13 2 9 22 2z"/>
+                </svg>
+                Cotizar ahora por WhatsApp (+58 412-7456209)
+              </button>
+              <span class="quote-hint">Se abre WhatsApp con el saludo y tu repuesto ya listo para enviar.</span>
+            </div>
+          </form>
         </div>
       </div>
     </section>
